@@ -76,16 +76,16 @@
             <a href="https://cdms.umn.edu/">SuperCDMS Dark Matter Experiment</a>
             as a SuperCDMS researcher, a member of the collaboration, and as Prof. Yan Liu's research
             assistant and UROP Fellow, and since
-            July 2026 I also work remotely with the Deisseroth &amp; Mitra labs at Stanford on tracking
-            mouse eye behaviour for alignment with brain recordings, where I developed a pipeline that predicts every
-            frame of a video accurately from 20–40 human labels and corrects its own remaining errors;
+            July 2026 I also work with the Mitra Lab at Stanford on tracking the mouse eye
+            for alignment with brain recordings, where I built a pipeline that reaches a low tracking
+            error with 20–40 human labels on most videos and repairs many of its remaining errors without new labels;
             the individual projects are detailed <a href="#research">below</a>. This semester I am also
             reading <em>Measure and Integral: An Introduction to Real Analysis</em> (Wheeden &amp; Zygmund,
             2nd ed.) in the UMN Directed Reading Program, with Anisha Jain, a Ph.D. student in Mathematics,
             as my mentor.
             Outside the lab, I tutor Calculus I as a volunteer with the Chinese Students &amp;
             Scholars Association, volunteered at the 2026 Special Olympics USA Games, and
-            earlier led a student team that designed a new billiards rest, now patent-pending
+            earlier led a student team that designed a new billiards rest
             (see <a href="#projects">Projects</a>). I like working out: an hour a day at the gym,
             or playing soccer, table tennis or billiards, is how I decompress.
         </p>
@@ -96,7 +96,7 @@
             </div>
             <div class="skills-row">
                 <span class="skills-label">Tools</span>
-                <span class="skills-val">Git / GitHub &nbsp;·&nbsp; Jupyter &nbsp;·&nbsp; DeepLabCut / PyTorch &nbsp;·&nbsp; C++ &nbsp;·&nbsp; MIDAS / ODB &nbsp;·&nbsp; ROOT &nbsp;·&nbsp; Linux &nbsp;·&nbsp; Slurm &nbsp;·&nbsp; HPC (MSI Agate)</span>
+                <span class="skills-val">Git / GitHub &nbsp;·&nbsp; Jupyter &nbsp;·&nbsp; DeepLabCut / PyTorch &nbsp;·&nbsp; C++ &nbsp;·&nbsp; MIDAS &nbsp;·&nbsp; ROOT &nbsp;·&nbsp; Linux &nbsp;·&nbsp; Slurm &nbsp;·&nbsp; HPC</span>
             </div>
             <div class="skills-row">
                 <span class="skills-label">Applied Algorithms</span>
@@ -125,191 +125,146 @@
         <div class="pe-list">
                 <div class="pe">
                     <div class="pe-head">
-                        <span class="pe-title">cdms_spotlight: Natural-Language Query System for SuperCDMS SNOLAB Data</span>
-                        <span class="badge">Jul 2026</span>
-                        <a class="gh-link" href="https://github.com/ZhihengLi0/cdms_spotlight" target="_blank">↗ GitHub (private)</a>
-                    </div>
-                    <p>Designed and built <strong>cdms_spotlight</strong>, a natural-language interface to the
-                        SuperCDMS SNOLAB data-quality (DQM) database hosted at SLAC: physicists ask in plain language,
-                        for example <em>"which series after June 28 had detector 15 at 90 volts?"</em>, in several
-                        languages, and receive matching data-taking series, any of the
-                        <strong>10,929 detector/DAQ parameters</strong> per series, and CSV exports within seconds.
-                        Metadata filtering is pushed server-side to scale from ~1,300 series today to the planned
-                        ~100,000; parameter cuts the server cannot perform are checked client-side against each
-                        run's ODB snapshot with per-detector caching and asynchronous background scans. The language
-                        layer is fully local and <strong>self-learning</strong> (TF-IDF character n-grams + logistic
-                        regression; confirmed corrections are remembered permanently), and no query executes without
-                        user confirmation. Deployed <strong>24/7 in the official SuperCDMS collaboration Slack
-                        workspace</strong>, with an auto-updating watchdog, graceful restarts, quota-managed
-                        background export jobs, and periodic data-taking reports, and as a pip-installable
-                        package and Python library with six documentation files. It replaces the previous manual
-                        practice, in which a comparable parameter log for a single detector test took three
-                        undergraduates and a postdoc about three months of hand-copied spreadsheets. Its measured
-                        query costs led the DQM server team to propose server-side filtering on ODB parameter values
-                        in their API design, which I am contributing to.
-                        Presented at the <strong>SuperCDMS Software Meeting</strong> on July 14, 2026. The code has
-                        been adopted into the SuperCDMS collaboration's <strong>DataHandling</strong> repository;
-                        because it works with collaboration-internal data, the repository is currently private
-                        (available on request).</p>
-                    <div class="tags">
-                        <span class="tag">Python</span><span class="tag">NLP / scikit-learn</span><span class="tag">REST API</span><span class="tag">Slack API</span><span class="tag">Databases</span><span class="tag">Deployment / DevOps</span>
-                    </div>
-                </div>
-
-                <div class="pe">
-                    <div class="pe-head">
-                        <span class="pe-title">SNOLAB Phonon Pulse Analysis (Run 4, Run 7)</span>
-                        <span class="badge">May 2026 – Present</span>
-                    </div>
-                    <ul class="pe-sub">
-                    <li>
-                    <div class="pe-sub-head">
-                        <span class="pe-sub-title">Phonon Pulse Template Generation</span>
-                        <span class="pe-sub-date">May – Jul 2026</span>
-                        <a class="gh-link" href="https://github.com/ZhihengLi0/snolab_phonon_pulse_analysis/tree/main/phonon_pulse_template_generation" target="_blank">↗ GitHub (private)</a>
-                    </div>
-                    <p>Built the full phonon pulse template pipeline for <strong>13 SuperCDMS SNOLAB R4
-                        detectors</strong> (12 phonon channels each) from freshly acquired calibration data under the
-                        Prompt_V07-02_C0.4.5 production tag: selected events around the 10.37 keV K-shell
-                        activation line, cached <strong>~120 GB</strong> of raw traces with resumable per-detector
-                        SLURM jobs on the MSI cluster, fitted every trace with a free-pretrigger 2-exponential
-                        model with per-trace quality diagnostics, and constructed both analytic 1×1 and
-                        PCA-based N×M templates, delivered as ROOT files in the collaboration's official
-                        PulseTemplates format and used as the R4 pulse templates for the optimal-filter reprocessing.
-                        Presented at the <strong>SuperCDMS Analysis Working Group meeting</strong> on July 29, 2026. The code works with SuperCDMS collaboration-internal data, so its repository is currently private (available on request).</p>
-                    </li>
-                    <li>
-                    <div class="pe-sub-head">
-                        <span class="pe-sub-title">Phonon Collection Efficiency Analysis</span>
-                        <span class="pe-sub-date">Jul – Sep 2026</span>
-                        <a class="gh-link" href="https://github.com/ZhihengLi0/snolab_phonon_pulse_analysis/tree/main/collection_efficiency" target="_blank">↗ GitHub (private)</a>
-                    </div>
-                    <p>Measured how much of a 10.37 keV K-shell event's energy is absorbed by the TESs of
-                        detector <strong>Z7</strong>. The recorded trace is a current, and its area is a charge,
-                        not an energy, so I worked out the current-to-power conversion from the two coupled TES
-                        electrothermal differential equations,
-                        δP = I₀(R<sub>L</sub> − R₀)·δI + 2R<sub>L</sub>·(δI)², with each channel's bias point
-                        taken from the detector configuration, and validated the chain by reproducing the
-                        official absorbed-energy RQ. Each pulse is fitted with a two-exponential model and its power
-                        is integrated in closed form, which removes the integration-window and baseline-drift
-                        dependence of integrating the raw trace. Applied to every K-line event in every channel,
-                        this showed that a single channel's energy is broadened mainly by event position, and that
-                        summing the channels removes most of it, yielding the detector's collection efficiency
-                        without any fitted relative-calibration factors. Presented at the <strong>SuperCDMS Analysis
-                        Working Group meeting</strong> on September 23, 2026. The current-to-power step uses the
-                        instant-sensor, infinite-feedback limit of the TES model; making it exact is the next project
-                        below. The code works with SuperCDMS collaboration-internal data, so its repository is currently private (available on request).</p>
-                    </li>
-                    <li>
-                    <div class="pe-sub-head">
-                        <span class="pe-sub-title">Full-Model Collection Efficiency: TES Complex Impedance and the Readout Electronics</span>
-                        <span class="pe-sub-date">Oct 2026 – Present</span>
-                        <a class="gh-link" href="https://github.com/ZhihengLi0/snolab_phonon_pulse_analysis/tree/main/didv" target="_blank">↗ GitHub (private)</a>
-                    </div>
-                    <p>The efficiency above, like the collaboration's, treats the sensor as responding instantly with
-                        infinite feedback, so current turns into power through a single constant. To make that step
-                        exact I built the <strong>full model</strong>: derived the two coupled electro-thermal equations
-                        of the TES, linearised them to the complex impedance, and wrote the fitting code from those
-                        equations (C++ core, Python reader and plots, any number of bias points) rather than from the
-                        collaboration's package, checking that both give the same answer. On Run 7 data the four
-                        unknowns the model needs (current sensitivity, loop gain, thermal time constant, circuit
-                        inductance) were fitted for every channel of Z7 in each of its three operating states,
-                        reproducing the two-time-constant response of Irwin and Hilton's <em>Transition-Edge
-                        Sensors</em> (2005), and shown to stay constant over 15 daily series. Fitting further into the
-                        data turned up a <strong>third pole</strong>, which is still an open question in the
-                        collaboration. Irwin and Hilton suggest a second thermal body; the readout electronics could
-                        also be involved, so both were tested: on the data a readout factor fits the transition state
-                        but not the superconducting or normal states, and on the bench, with the readout board
-                        measured by itself on a test board in place of the sensor (MIDAS DAQ controlled remotely;
-                        open and closed flux-locked loop, four gains, noise), the feedback loop has a single pole and
-                        all twelve channels look the same. So the pole is in the sensor, not the circuit. Next: data
-                        from a second injection point of the readout chain to cover its remaining stage, then a
-                        simulation of the settled model to estimate the collection efficiency of low-energy events,
-                        where no calibration line exists. The code works with SuperCDMS collaboration-internal data, so its repository is currently private (available on request).</p>
-                    </li>
-                    <li>
-                    <div class="pe-sub-head">
-                        <span class="pe-sub-title">Energy Estimators of Z7 at the 10.37 keV Line</span>
-                        <span class="pe-sub-date">Oct 2026</span>
-                        <a class="gh-link" href="https://github.com/ZhihengLi0/snolab_phonon_pulse_analysis/tree/main/energy_estimator" target="_blank">↗ GitHub (private)</a>
-                    </div>
-                    <p>Compared every energy estimator that the Run 7 RQs allow on the same K-line events of Z7, from
-                        the plain optimal-filter sum to the fitted-pulse power integral; a linear regression on the
-                        per-channel optimal-filter amplitudes, cross-validated on paired event splits, gives several
-                        times the resolution of the plain sum. The code works with SuperCDMS collaboration-internal data, so its repository is currently private (available on request).</p>
-                    </li>
-                    </ul>
-                    <div class="tags">
-                        <span class="tag">Python</span><span class="tag">C++</span><span class="tag">SciPy</span><span class="tag">ROOT</span><span class="tag">PCA</span><span class="tag">Signal Processing</span><span class="tag">TES Physics</span><span class="tag">Feedback Systems</span><span class="tag">MIDAS DAQ</span><span class="tag">SLURM / MSI HPC</span>
-                    </div>
-                </div>
-
-                <div class="pe">
-                    <div class="pe-head">
-                        <span class="pe-title">BlueFors Database Migration &amp; Slack Alert System</span>
+                        <span class="pe-title">Pulse Templates</span>
                         <span class="badge">May – Jul 2026</span>
+                    </div>
+                    <p>The optimal filter that measures the energy of a pulse needs a reference pulse shape for
+                        every channel. I built the pipeline that produces these shapes for the
+                        <strong>13 detectors</strong> at SNOLAB (12 phonon channels each) from calibration events
+                        at the 10.37 keV germanium activation line. Every pulse in about 120 GB of raw traces is
+                        fitted with a two-exponential model and aligned on its fitted onset; noise triggers are cut
+                        at the valley of the bimodal fit-residual distribution; the templates are the mean pulse
+                        and its first principal components (PCA). They were delivered in the collaboration's
+                        template format and used in data reprocessing. Presented to the SuperCDMS Analysis Working
+                        Group in July 2026. The code works with collaboration-internal data and is not public.</p>
+                    <div class="tags">
+                        <span class="tag">Nonlinear least squares</span><span class="tag">PCA</span><span class="tag">Slurm</span>
+                    </div>
+                </div>
+
+                <div class="pe">
+                    <div class="pe-head">
+                        <span class="pe-title">Data-Search Tool (cdms_spotlight)</span>
+                        <span class="badge">Jul 2026 – Present</span>
+                    </div>
+                    <p>Finding the data sets taken under given conditions used to be done by hand; a comparable
+                        log for one detector test took three months. <strong>cdms_spotlight</strong> is a
+                        natural-language search tool for the data-quality monitoring database: collaboration
+                        members ask in plain sentences, in a terminal or in Slack, and it filters data sets on any
+                        of roughly <strong>11,000 recorded settings</strong>. A text classifier reads each
+                        question; the tool shows how it understood the question and runs nothing until the user
+                        confirms. It serves the collaboration's Slack workspace and its code is kept in the
+                        collaboration's software repository. Its query costs prompted the database team to add
+                        server-side filtering on setting values in October 2026, which brought such searches from
+                        minutes to seconds. Presented at the SuperCDMS Software Meeting in July 2026. The code is
+                        not public.</p>
+                    <div class="tags">
+                        <span class="tag">Text classification</span><span class="tag">REST API</span><span class="tag">Slack API</span>
+                    </div>
+                </div>
+
+                <div class="pe">
+                    <div class="pe-head">
+                        <span class="pe-title">Phonon Collection Efficiency and Sensor Model</span>
+                        <span class="badge">Jul 2026 – Present</span>
+                    </div>
+                    <p>How much of an event's energy reaches the transition-edge sensors (TES)? The recorded pulse
+                        is a current, and its area is a charge, not an energy, so I derived the current-to-power
+                        conversion from the TES electrothermal equations, fitted every calibration pulse of one
+                        detector and integrated its power in closed form to get the collection efficiency
+                        (presented to the Analysis Working Group in September 2026). To remove the approximations
+                        in that conversion I then wrote a complex-impedance fitting code (C++ core) for the
+                        sensor's small-signal model. The fits reproduce the response described by Irwin and Hilton
+                        (2005) and show a <strong>third pole</strong> whose source is not settled. Bench tests of
+                        the readout board alone are under way to find it; so far the board shows one pole, alike
+                        in all 12 channels. The code is not public.</p>
+                    <div class="tags">
+                        <span class="tag">ODE modeling</span><span class="tag">Nonlinear fitting</span><span class="tag">C++</span>
+                    </div>
+                </div>
+
+                <div class="pe">
+                    <div class="pe-head">
+                        <span class="pe-title">Energy Estimator</span>
+                        <span class="badge">Oct 2026</span>
+                    </div>
+                    <p>Compared the ways of estimating an event's energy from the optimal-filter amplitudes of one
+                        detector, all on the same calibration events at the 10.37 keV line. Weights fitted by
+                        least squares give about <strong>4× better resolution</strong> than the unweighted sum of
+                        the channels. The weights are fitted on one half of the events and the resolution is
+                        measured on the other half, over 20 random splits. Ridge regression and extra inputs gave
+                        no further gain. The comparison covers this one line; lower energies cannot be checked
+                        with these data. The code is not public.</p>
+                    <div class="tags">
+                        <span class="tag">Linear regression</span><span class="tag">Cross-validation</span>
+                    </div>
+                </div>
+
+                <div class="pe">
+                    <div class="pe-head">
+                        <span class="pe-title">Automated Monitoring of the Dilution Refrigerator</span>
+                        <span class="badge">Jun 2026 – Present</span>
                         <a class="gh-link" href="https://github.com/ZhihengLi0/column_monitor" target="_blank">↗ column_monitor</a>
                         <a class="gh-link" href="https://github.com/ZhihengLi0/ln2_monitor" target="_blank">↗ ln2_monitor</a>
                     </div>
-                    <p>Independently migrated and synchronized the BlueFors CS2 PostgreSQL system
-                        (~2.1 GB initial dump; 64 GB on-disk data directory; 12M+ rows, 13 tables)
-                        from the Windows control computer to a Raspberry Pi/Linux server with external storage,
-                        resolving storage constraints through PostgreSQL data-directory relocation and
-                        incremental PowerShell-based sync. Built BlueFors-Alert, an interactive Slack monitoring system with
-                        dual IDLE/COLD threshold logic, transition-state alert suppression, real-time
-                        temperature/pressure/flow alerts, command-based threshold overrides and acknowledgments,
-                        sensor status queries, and custom time-range plot generation with image upload directly
-                        to Slack. In July 2026 extended the platform to a second instrument, an Arduino-read
-                        liquid-nitrogen scale (<a href="https://github.com/ZhihengLi0/ln2_monitor" target="_blank">ln2_monitor</a>):
-                        cron-driven ingestion into its own PostgreSQL database, weight/temperature/staleness
-                        alerts, and natural-language status queries and plots answered by the same Slack bot in the same channel.</p>
+                    <p>Built the real-time monitoring and alert service of the lab's dilution refrigerator, in
+                        operation since June 2026. It mirrors the refrigerator's control database to a Linux
+                        server <strong>once a minute</strong>, checks temperatures, pressures and flows against
+                        thresholds that depend on whether the refrigerator is warm, cooling or cold, raises alarms
+                        in Slack on faults and on sensors that stop reporting, and answers status questions and
+                        plot requests there. In July 2026 a liquid-nitrogen scale was added to the same
+                        service.</p>
                     <div class="tags">
-                        <span class="tag">PostgreSQL</span><span class="tag">Python</span><span class="tag">Slack API</span><span class="tag">Linux / Raspberry Pi</span>
+                        <span class="tag">PostgreSQL</span><span class="tag">Real-time alerting</span><span class="tag">Slack API</span>
                     </div>
                 </div>
 
                 <div class="pe">
                     <div class="pe-head">
-                        <span class="pe-title">LED Calibration &amp; Glitch Event Analysis Pipeline</span>
-                        <span class="badge">Oct – Dec 2025</span>
+                        <span class="pe-title">LED Calibration</span>
+                        <span class="badge">Spring and Nov 2026</span>
                         <a class="gh-link" href="https://github.com/ZhihengLi0/urop/tree/main/LED" target="_blank">↗ GitHub</a>
                     </div>
-                    <p>Built a full data pipeline in Jupyter Notebook to process LED calibration data from
-                        11 cryogenic germanium detector channels. Implemented baseline subtraction, SNR-based
-                        glitch detection, peak alignment, and exponential fitting over 5,200+ events (10+ GB raw data).
-                        Added pickle caching for fast re-runs and explored ML approaches for glitch event
-                        identification. Incorporated postdoc feedback (SNR ratio criterion, adaptive baseline selection). The code works with SuperCDMS collaboration-internal data, so its repository is currently private (available on request).</p>
+                    <p>LED runs show how the detectors respond to a known light pulse. I built a scripted
+                        pipeline that matches each trigger to its LED, fits every pulse and follows the amplitudes
+                        over a week of runs, <strong>2.5 million pulses</strong> in all. LED light reaches the
+                        adjacent detector and no further, and the detectors have been stable so far, with 91% of
+                        amplitudes within 10% of their median. An earlier version, in spring 2026 on test-facility
+                        data, built averaged pulse templates and a criterion for glitch events. Presented to the
+                        SuperCDMS collaboration in December 2026.</p>
                     <div class="tags">
-                        <span class="tag">Python</span><span class="tag">NumPy / Pandas</span><span class="tag">Machine Learning</span><span class="tag">MSI HPC</span>
+                        <span class="tag">Signal processing</span><span class="tag">Correlation analysis</span>
                     </div>
                 </div>
 
                 <div class="pe">
                     <div class="pe-head">
-                        <span class="pe-title">RuOx Thermometer Calibration Curve Extension</span>
+                        <span class="pe-title">Raw-Data Tool</span>
+                        <span class="badge">Jul 2026</span>
+                    </div>
+                    <p>Built a C++ tool, now in use, that selects events from raw detector data before transfer to
+                        the university cluster. It takes a loose preselection made on the processed data, finds
+                        the same events in the raw files and writes them out still in the raw-data format, so
+                        only the selected events of the terabyte-scale raw data are transferred and the standard
+                        processing software can read them unchanged.</p>
+                    <div class="tags">
+                        <span class="tag">C++</span><span class="tag">ROOT</span>
+                    </div>
+                </div>
+
+                <div class="pe">
+                    <div class="pe-head">
+                        <span class="pe-title">Lab Setup: Refrigerator Installation and Thermometer Calibration</span>
                         <span class="badge">May 2026</span>
                         <a class="gh-link" href="https://github.com/ZhihengLi0/urop/tree/main/RuOx" target="_blank">↗ GitHub</a>
                     </div>
-                    <p>Independently extended factory calibration curves for two RuOx sensors (R31279 &amp; R31839)
-                        to the full <strong>5 mK – 300 K</strong> operational range of the BlueFors dilution refrigerator.
-                        Implemented three fitting models (degree-5 log-polynomial, PCHIP + Mott VRH, cubic log-polynomial)
-                        and generated validated Lake Shore .340 files that are now in use on the lab's BlueFors dilution refrigerator.
-                        Preferred model: PCHIP + Mott VRH for physical motivation and exact data reproduction. Its repository is currently private (available on request).</p>
-                    <div class="tags">
-                        <span class="tag">Python</span><span class="tag">SciPy</span><span class="tag">Cryogenics</span><span class="tag">Curve Fitting</span>
-                    </div>
-                </div>
-
-                <div class="pe">
-                    <div class="pe-head">
-                        <span class="pe-title">BlueFors Dilution Refrigerator Installation</span>
-                        <span class="badge">May 2026</span>
-                    </div>
-                    <p>Participated in the physical installation of a ~$500K BlueFors dilution refrigerator
-                        under guidance of David, a field engineer from BlueFors. Set up the compressor water-cooling
-                        circulation system; assembled a heater on the 4K plate to diagnose elevated temperature
-                        and identified high P5 valve pressure as the root cause. Assisted with component
-                        assembly, vacuum pump-down, and initial 4K cooldown verification.</p>
+                    <p>Helped install the lab's Bluefors dilution refrigerator, from unpacking and assembly to
+                        pump-down and the first cooldown; set up the compressor's water cooling and mounted a
+                        heater on the 4 K plate to diagnose a high temperature reading. Extended the factory
+                        calibration of two ruthenium-oxide thermometers from 7 mK–102 K to
+                        <strong>5 mK–300 K</strong>, with a spline inside the calibrated range and a
+                        variable-range-hopping model below it; the calibration curves are in use on the
+                        refrigerator.</p>
                     <div class="photo-strip">
                         <img loading="lazy" class="photo-thumb" src="assets/images/installation/01_unboxing.jpg"     alt="BlueFors unboxing"      onclick="openLb(this.src)">
                         <img loading="lazy" class="photo-thumb" src="assets/images/installation/02_vacuum_shell.png" alt="Vacuum shell"            onclick="openLb(this.src)">
@@ -319,140 +274,72 @@
                         <img loading="lazy" class="photo-thumb" src="assets/images/installation/06_control_unit.jpg" alt="BlueFors control unit"  onclick="openLb(this.src)">
                     </div>
                     <div class="tags">
-                        <span class="tag">Cryogenics</span><span class="tag">Hardware</span><span class="tag">Instrumentation</span><span class="tag">Diagnostics</span>
-                    </div>
-                </div>
-
-                <div class="pe">
-                    <div class="pe-head">
-                        <span class="pe-title">Optimal Filter Theory Self-Study</span>
-                        <span class="badge">2026 – Ongoing</span>
-                    </div>
-                    <p>Self-studied Fourier transform, convolution, and optimal filter theory in the context
-                        of SuperCDMS data analysis. Independently derived connections between convolution as a
-                        linear mapping, the Fourier transform as a function-space inner product, and the
-                        time-frequency uncertainty principle. Explored Green's function approaches to signal
-                        decomposition, a direction confirmed to be active in signal-processing research.</p>
-                    <div class="tags">
-                        <span class="tag">Signal Processing</span><span class="tag">Fourier Analysis</span><span class="tag">Mathematics</span>
+                        <span class="tag">Cryogenics</span><span class="tag">Sensor calibration</span>
                     </div>
                 </div>
             </div>
 
         <div class="rc-header rc-header-next">
-            <h3>Mouse Eye Tracking for Neural Alignment</h3>
+            <h3>Mouse Eye Tracking, Mitra Lab, Stanford University</h3>
             <span class="badge">Jul 2026 – Present</span>
         </div>
-        <p class="rc-sub">Deisseroth &amp; Mitra Labs, Department of Psychiatry, Stanford University &nbsp;·&nbsp; remote from Minneapolis</p>
-        <p class="rc-role">Research Collaborator &nbsp;·&nbsp; with Kaiwen Sheng, Ph.D. student in Bioengineering &nbsp;·&nbsp; <a href="https://zhihengli0.github.io/mouse-behavior-tracking/index_en.html" target="_blank">project page</a> (every step, with figures) &nbsp;·&nbsp; <a href="https://github.com/ZhihengLi0/mouse-behavior-tracking" target="_blank">code</a></p>
-        <p class="rc-role"><strong>What I built:</strong> a pipeline that, for most videos, needs only 20–40 human-labeled frames to predict every one of a video's ~70,000 frames accurately, so that pupil and eye-opening signals can be aligned with brain recordings; the frames it still gets wrong are found, repaired and learned from by the model itself, without new labels.</p>
+        <p class="rc-sub">Department of Psychiatry and Behavioral Sciences, Stanford University</p>
+        <p class="rc-role">Research Collaborator &nbsp;·&nbsp; PI: Prof. Anish Mitra &nbsp;·&nbsp; with Kaiwen Sheng (Ph.D. student in the Deisseroth and Mitra labs) &nbsp;·&nbsp; <a href="https://zhihengli0.github.io/mouse-behavior-tracking/index_en.html" target="_blank">project page</a> (every step, with figures) &nbsp;·&nbsp; <a href="https://github.com/ZhihengLi0/mouse-behavior-tracking" target="_blank">code</a></p>
+        <p class="rc-role">Eye tracking in mouse videos, for alignment with brain recordings: eight points on the eye (four on the pupil, the two eyelids and the two corners) are tracked with DeepLabCut in 19 infrared videos of three mice, about 1.3 million frames.</p>
 
         <div class="pe-list">
                 <div class="pe">
                     <div class="pe-head">
-                        <span class="pe-title">1 · Fixing the recipe: batch size, backbone, which frames to correct</span>
-                        <span class="badge">Aug – Sep 2026</span>
-                        <a class="gh-link" href="https://zhihengli0.github.io/mouse-behavior-tracking/index_en.html#s1" target="_blank">↗ Steps 1–4</a>
+                        <span class="pe-title">Active-Learning Labeling</span>
+                        <span class="badge">Aug – Oct 2026</span>
+                        <a class="gh-link" href="https://zhihengli0.github.io/mouse-behavior-tracking/index_en.html#s5" target="_blank">↗ project page</a>
                     </div>
-                    <p>Eight points on a mouse eye are tracked with <strong>DeepLabCut</strong>, an existing tool, in
-                        infrared videos of about twenty minutes, recorded over multiple days, for three mice: the pupil as
-                        an ellipse, the two eyelids and the two corners. The aim is a labeling and training recipe that can
-                        be used at scale and gives the most accurate predictions, so that blinks and pupil area can
-                        then be read off and aligned with the neural signals of the mouse brain. On the first video I fixed the training
-                        recipe by controlled experiments, with test frames that never enter any choice. By the validation
-                        loss I settled on a <strong>batch size</strong> of 2; by the lowest error and the highest
-                        confidence on the held-out test frames I chose the <strong>ResNet-50 backbone</strong> among five;
-                        and among the <strong>rules that pick frames for correction</strong> the jump rule did best, so it
-                        was kept. We then defined every keypoint more precisely and wrote the definitions down for the
-                        experiments that followed.</p>
+                    <p>Built a labeling pipeline that lowers the tracking error with few hand labels. Each video
+                        is cut in time, so the test frames come from its end and never enter training. The first
+                        20 training frames are chosen by clustering on image appearance; after that the current
+                        model picks 20 more where its tracking is unstable, pre-labels them, and a person corrects
+                        them. This repeats until the error on the held-out frames stops improving:
+                        <strong>40 or fewer labeled frames on 16 of the 19 videos</strong>. A new mouse needs its
+                        own labels, while a second video from the same day often needs few or none.</p>
                     <div class="tags">
-                        <span class="tag">DeepLabCut</span><span class="tag">PyTorch</span><span class="tag">Controlled Experiments</span><span class="tag">Computer Vision</span>
+                        <span class="tag">Active learning</span><span class="tag">DeepLabCut</span>
                     </div>
                 </div>
 
                 <div class="pe">
                     <div class="pe-head">
-                        <span class="pe-title">2 · Active learning to lower the error: how many labeled frames per video until the error saturates</span>
-                        <span class="badge">Sep – Oct 2026</span>
-                        <a class="gh-link" href="https://zhihengli0.github.io/mouse-behavior-tracking/index_en.html#s5" target="_blank">↗ Steps 5–11</a>
-                    </div>
-                    <p>Each video is cut in time: the final part gives a fixed external test set of 50 frames, the part
-                        before it an internal validation set, and training frames come only from the rest. The first 20
-                        training frames are found by k-means clustering on image appearance and labeled. After that,
-                        every step of active learning takes 20 new frames from where the "jump" correction rule says the
-                        tracking is unstable, clustered again so that they differ from each other, pre-labeled by the
-                        previous model and corrected by hand. This repeats until the saturation point, two steps in a row
-                        that improve the error by less than 3 %; all training frames up to that point are carried into
-                        the next video, every step trains from scratch, and the loop runs over <strong>19 videos from
-                        three mice</strong>. Afterwards I went back and asked whether a first batch of 5 or 10 labels
-                        would have done: two subsets of each size were drawn from the 20, to rule out luck, and the best
-                        and the worst of them are shown as a triangle on the curve of each video. What came out: most
-                        videos saturate at <strong>20 or 40 labels</strong>; a new mouse needs its own labels, and 20 of
-                        them cut the median error from 208 px to 10.4 px; a second video of the same day often needs few
-                        or none; adding videos never made the earlier ones worse; and the more mice the model has seen,
-                        the better it starts on the next mouse before any label. All experiment data and
-                        scripts were then put in order so that every step can be reproduced.</p>
-                    <div class="tags">
-                        <span class="tag">Active Learning</span><span class="tag">Label Efficiency</span><span class="tag">Experiment Design</span><span class="tag">Reproducibility</span>
-                    </div>
-                </div>
-
-                <div class="pe">
-                    <div class="pe-head">
-                        <span class="pe-title">3 · Pupil area and eye opening: choosing each rule by experiment</span>
-                        <span class="badge">Oct 2026</span>
-                        <a class="gh-link" href="https://zhihengli0.github.io/mouse-behavior-tracking/index_en.html#s9" target="_blank">↗ Steps 9–10</a>
-                    </div>
-                    <p>Pupil area first. On the test frames of all 19 videos, where the human labels give the true area
-                        as an ellipse through the four pupil points, I compared nine rules for computing the area from the
-                        model's points; the four-point ellipse had the lowest error and was kept. Eye opening next, one frame
-                        at a time: open, or not open (the eye closed or the lid covering part of the pupil). The criterion is
-                        the pixel distance between the two eyelid points. 327 frames, drawn at random across the range of eye
-                        opening, were judged by eye from the raw image alone; every threshold was tried on them, and each mouse
-                        gets the one that best separates open from not open (the largest recall minus false-alarm rate):
-                        147.5 px and 150.5 px, <strong>94 % and 89 % accurate</strong>. Since the camera and the mouse's
-                        position are fixed from day to day, one threshold per mouse is enough. For the few frames whose eyelid
-                        points are implausible (0.02–1.6 % of a video) the mean confidence of the four pupil points is used
-                        instead, since a closed eye shows no pupil. Both rules run on every frame of all 19 videos without
-                        temporal smoothing (smoothing would affect the later alignment with the brain signals); what a blink
-                        is over time is left for the dynamics.</p>
-                    <div class="tags">
-                        <span class="tag">Pupil Area</span><span class="tag">Eye Opening</span><span class="tag">Threshold Calibration</span>
-                    </div>
-                </div>
-
-                <div class="pe">
-                    <div class="pe-head">
-                        <span class="pe-title">4 · A self-correcting training loop: find the wrong frames without labels, repair them, retrain on them</span>
+                        <span class="pe-title">Automatic Repair</span>
                         <span class="badge">Oct 2026 – Present</span>
-                        <a class="gh-link" href="https://zhihengli0.github.io/mouse-behavior-tracking/index_en.html#s9" target="_blank">↗ Steps 9.1–9.4</a>
+                        <a class="gh-link" href="https://zhihengli0.github.io/mouse-behavior-tracking/index_en.html#s9" target="_blank">↗ project page</a>
                     </div>
-                    <p>Once the active learning has saturated, about 2 % of the frames are still wrong somewhere (23 of
-                        1330 test frames), over 1.3 million frames nobody can check by hand, and temporal smoothing is ruled
-                        out because it would disturb the alignment with the brain signals. I designed a loop in which the model
-                        finds, repairs and learns from its own errors. <strong>Finding</strong>: two label-free signals, an
-                        autoregressive time-series model fitted on every tracked point (a frame is flagged when a point jumps
-                        away from its one-step prediction) and a PCA shape model of the video's labeled poses (a frame is
-                        flagged when its pose does not fit); together they flag all 23 wrong test frames.
-                        <strong>Repairing</strong>: a flagged point is moved to the second peak of the network's heatmap, the
-                        place the network itself held next most likely, and the move is accepted only if twenty scale-free
-                        geometric quantities of the eye stay inside the range spanned by the human labels; points are tried in
-                        order of how far they jumped, and among the replacements that pass the one farthest inside the range
-                        is kept. 15 of the 23 wrong frames are repaired, about six of seven repairs are right by eye, nothing
-                        is ever deleted, and a frame that cannot be repaired stays flagged. <strong>Learning, tested by
-                        experiment</strong>: five controlled experiments, each judged on the test frames and on 34 frames per
-                        video labeled blind afterwards. Adding the unflagged frames, the repaired frames, or both to the
-                        training set (experiments 1 to 3) each beat the starting model: on the hardest video wrong test frames
-                        fall from 8 to 1 or 2, and wrong blind frames to a third or less (in experiment 3, 17, 12 and 10 to 4,
-                        3 and 4 on three videos). Experiment 4 set the closed-eye criterion on 80 frames judged by eye (the
-                        confidence of the pupil points, 92 % right) and showed that frames wrongly called closed, once
-                        repaired, improve the model too; experiment 5 chose the replacement rule by eye on 55 frames and runs
-                        the final loop. Distances are in eye widths and every threshold is calibrated on the human labels or
-                        on frames judged by eye, so the chain runs on a new video with no new labels and no tuning. The final
-                        loop is now running on four videos; once it saturates, I will analyse whether the remaining error can
-                        be reduced further.</p>
+                    <p>Designed a heatmap-based pipeline that finds and repairs wrong frames with no human
+                        labeling; temporal smoothing is not used, because it would disturb the alignment with
+                        brain signals. Suspect frames are flagged by a time-series fit of every point and by a PCA
+                        of the eight-point shape. A wrong point is replaced by a candidate such as the second peak
+                        of the network's heatmap, and the replacement is kept only if the eye shape is plausible;
+                        a frame that cannot be repaired stays flagged. Repair cut wrong frames from
+                        <strong>289 to 85 of 1,959</strong> labeled frames; one round of retraining on repaired
+                        and unflagged frames cut them from <strong>266 to 88 of 629</strong> check frames.</p>
                     <div class="tags">
-                        <span class="tag">Time Series</span><span class="tag">Anomaly Detection</span><span class="tag">Heatmaps</span><span class="tag">Self-Training</span><span class="tag">Controlled Experiments</span><span class="tag">Pipeline Design</span>
+                        <span class="tag">PCA</span><span class="tag">Time-series models</span><span class="tag">Self-training</span>
+                    </div>
+                </div>
+
+                <div class="pe">
+                    <div class="pe-head">
+                        <span class="pe-title">Blink and Pupil Area</span>
+                        <span class="badge">Oct 2026</span>
+                        <a class="gh-link" href="https://zhihengli0.github.io/mouse-behavior-tracking/index_en.html#s9" target="_blank">↗ project page</a>
+                    </div>
+                    <p>Developed the per-frame pupil-area and blink-detection algorithms. Pupil area is the
+                        ellipse through the four pupil points, the rule with the lowest error among nine that were
+                        compared against the human labels: <strong>5.1% median area error</strong>. Eye opening is
+                        the distance between the two eyelid points with one threshold per mouse, calibrated on
+                        frames judged by eye from the raw image alone; it matches the human labeler on
+                        <strong>92% of 295</strong> such frames. Both run on all 1.3 million frames without
+                        temporal smoothing.</p>
+                    <div class="tags">
+                        <span class="tag">Ellipse fitting</span><span class="tag">Threshold calibration</span>
                     </div>
                 </div>
             </div>
@@ -469,27 +356,24 @@
                     <h3>Low-Carbon Transition &amp; Industrial Monitoring Platform</h3>
                     <span class="badge">Oct 2024 – May 2025 · Aug – Sep 2026</span>
                 </div>
-                <p class="pi-role">Faculty-led Researcher (research phase) → Software R&amp;D Engineer (Intern) (industry phase), Shanghai Huaruizhongxin Technology Co., Ltd. &nbsp;·&nbsp; Beijing, China</p>
+                <p class="pi-role">Student Researcher, University of Science and Technology Beijing, with Prof. Chongchao Pan (research phase) → Software R&amp;D Engineer (Intern), Shanghai Huaruizhongxin Technology Co., Ltd. (industry phase) &nbsp;·&nbsp; Beijing, China</p>
                 <p>
-                    Contributed to a faculty-led low-carbon transition project for China's steel industry,
-                    supporting a proposal and implementation plan for national ministry consideration through
-                    data collection, database construction, and quantitative analysis. The related work later
-                    entered an industry implementation phase.
+                    Research phase: took part in meetings on a proposal to a national ministry for a
+                    carbon-emissions monitoring database, and compiled the statistics for Prof. Pan's talk on
+                    low-carbon transition in China's steel industry. The work later entered an industry phase.
                 </p>
                 <p>
-                    During the implementation phase at Shanghai Huaruizhongxin Technology Co., Ltd., contributed
-                    to an energy and carbon-emissions monitoring platform by designing an algorithm prototype for
-                    industrial time-series data quality governance. Implemented historical and real-time cleaning
-                    for range, constant, trend, missing-data, and communication anomalies; used same-time
-                    historical profiles for outage imputation and cumulative-to-consumption attribution; validated
-                    multi-day data with plots and regression tests, then packaged and delivered the work.
+                    Industry phase: designed batch and real-time cleaning algorithms for the metering time series
+                    of the company's energy and carbon-emissions monitoring platform: detection of out-of-range,
+                    stuck and jumping values, and gap filling from historical profiles after communication
+                    outages. Delivered with automated tests; parts were deployed.
                 </p>
                 <div class="pe-foot">
                     <div class="tags">
                         <span class="tag">Low-Carbon Transition</span><span class="tag">Environmental Policy</span><span class="tag">Time-Series</span><span class="tag">Data Quality</span><span class="tag">Python</span>
                     </div>
                     <div class="pe-links">
-                        <a class="gh-link" href="https://github.com/ZhihengLi0/huadian-zhongxin-data-quality-platform-data-cleaning-algorithm" target="_blank">↗ Code repository (private)</a>
+                        
                         <a class="gh-link" href="https://github.com/ZhihengLi0/ZhihengLi0.github.io/blob/main/assets/Internship_Certificate_20260902_public.pdf" target="_blank">↗ Internship certificate · Redacted</a>
                     </div>
                 </div>
@@ -524,12 +408,11 @@
                     modeling, market research or marketing, and took on the role of coordinating the whole.
                     We moved from 3D concept to printed prototype, gathered feedback from real players,
                     iterated, and refined. The process taught me that good ideas only matter if you can
-                    build the team and the momentum to carry them through. We filed a patent, won
-                    competitions, and got invited into entrepreneurship circles we had no prior access to.
+                    build the team and the momentum to carry them through. We won
+                    competitions and got invited into entrepreneurship circles we had no prior access to.
                     The project received <strong>national-level project approval and seed funding</strong>
-                    from Chinese government authorities in 2025 and was formally completed. A
-                    <strong>Chinese Utility Patent</strong> (No. 202520618681.1) has been submitted to
-                    the National Intellectual Property Administration (CNIPA) and is currently under review.
+                    from Chinese government authorities in 2025 and was formally completed. We filed a
+                    utility-model patent application in 2025.
                     We were <strong>invited to the Tsinghua X-Lab &amp; Kering Entrepreneurship
                     Roadshow</strong> and won <strong>1st Prize</strong> at the 15th National College
                     E-Commerce Challenge (campus level).
@@ -567,8 +450,8 @@
                         <figcaption>With Ms. Cai Jinqing, President of Kering Greater China; product highly praised</figcaption>
                     </figure>
                     <figure class="bg-fig" onclick="openLb('assets/images/billiards/patent_receipt.jpg')">
-                        <img loading="lazy" src="assets/images/billiards/patent_receipt.jpg" alt="CNIPA patent application receipt, utility patent under review">
-                        <figcaption>Patent Application (Under Review)</figcaption>
+                        <img loading="lazy" src="assets/images/billiards/patent_receipt.jpg" alt="Receipt of the utility-model patent application">
+                        <figcaption>Patent Application Receipt (2025)</figcaption>
                     </figure>
                     <figure class="bg-fig" onclick="openLb('assets/images/billiards/patent_drawing.jpg')">
                         <img loading="lazy" src="assets/images/billiards/patent_drawing.jpg" alt="Technical patent drawing of the billiard rest structure">
@@ -645,7 +528,7 @@
                 experience feel warm and collaborative from the very start.
             </p>
             <p>
-                The moment that stayed with me most involved an athlete named Lillie. Despite
+                The moment that stayed with me most involved one of the athletes. Despite
                 her cognitive disability, she competed with quiet and unwavering determination.
                 Every single serve was the same: arm and ball raised to a perfect 90 degrees,
                 consistent and focused, without a single deviation. When the referee asked
@@ -773,12 +656,16 @@
         <div class="news-scroll">
         <ul class="news-list">
             <li class="news-item">
+                <span class="nd">Dec 2026</span>
+                <span>Presented the <strong>LED calibration runs at SNOLAB</strong> (detector response, stability and pulse templates) to the SuperCDMS collaboration.</span>
+            </li>
+            <li class="news-item">
                 <span class="nd">Nov 2026</span>
                 <span>Built a <strong>self-correcting pipeline</strong> for the mouse eye tracking: it finds the frames the model gets wrong without new labels, repairs them from the network's own heatmaps under a geometric check learned from the human labels, and retrains on the result; the retrained models make far fewer gross errors on frames labeled blind afterwards, and the chain runs on a new video without tuning (<a href="https://zhihengli0.github.io/mouse-behavior-tracking/index_en.html#s9" target="_blank">step 9 of the report page</a>).</span>
             </li>
             <li class="news-item">
                 <span class="nd">Nov 2026</span>
-                <span>Measured the <strong>DCRC phonon readout electronics</strong> on the bench with a test board in place of the sensor, running the MIDAS DAQ remotely: the flux-locked loop has a single pole, identical in all 12 channels, so the extra pole in the Z7 dI/dV is in the sensor, not the readout.</span>
+                <span>Measured the <strong>phonon readout board</strong> on the bench with a test board in place of the sensor: its feedback loop shows one pole, alike in all 12 channels. The source of the third pole seen in the sensor fits is still open; more bench tests are under way.</span>
             </li>
             <li class="news-item">
                 <span class="nd">Oct 2026</span>
@@ -786,11 +673,11 @@
             </li>
             <li class="news-item">
                 <span class="nd">Oct 2026</span>
-                <span>Compared the <strong>energy estimators</strong> of detector Z7 at the 10.37 keV line on the same K-line events; a linear regression on the per-channel optimal-filter amplitudes gives the best resolution.</span>
+                <span>Compared the <strong>energy estimators</strong> of one detector at the 10.37 keV line on the same K-line events; a linear regression on the per-channel optimal-filter amplitudes gives the best resolution.</span>
             </li>
             <li class="news-item">
                 <span class="nd">Oct 2026</span>
-                <span>Started the <strong>full-model collection efficiency</strong> of Z7: derived the TES electro-thermal equations, wrote our own complex-impedance fitting package and fitted the four sensor parameters in all three TES states; the data show a third pole, still an open question in the collaboration.</span>
+                <span>Started the <strong>sensor model</strong> behind the collection efficiency: derived the TES electro-thermal equations, wrote our own complex-impedance fitting package and fitted the four sensor parameters in all three TES states; the data show a third pole, still an open question in the collaboration.</span>
             </li>
             <li class="news-item">
                 <span class="nd">Sep 2026</span>
@@ -798,7 +685,7 @@
             </li>
             <li class="news-item">
                 <span class="nd">Sep 2026</span>
-                <span>Presented the <strong>phonon collection efficiency analysis of SNOLAB R4 detector Z7</strong> to the <strong>SuperCDMS Analysis Working Group</strong> on September 23, 2026: every K-line pulse converted from current to power with the TES electrothermal equations and integrated in closed form.</span>
+                <span>Presented the <strong>phonon collection efficiency of a SNOLAB germanium detector</strong> to the <strong>SuperCDMS Analysis Working Group</strong> on September 23, 2026: every K-line pulse converted from current to power with the TES electrothermal equations and integrated in closed form.</span>
             </li>
             <li class="news-item">
                 <span class="nd">Sep 2026</span>
@@ -810,11 +697,11 @@
             </li>
             <li class="news-item">
                 <span class="nd">Jul 2026</span>
-                <span>Started a remote collaboration with <strong>Kaiwen Sheng (Deisseroth &amp; Mitra labs, Stanford)</strong>: tracking eight keypoints on the mouse eye with DeepLabCut, and building the labeling, training and evaluation workflow around it, for alignment with brain recordings, with weekly meetings and a public repository from day one.</span>
+                <span>Started a collaboration with the <strong>Mitra Lab at Stanford</strong>, working with Kaiwen Sheng (Ph.D. student in the Deisseroth and Mitra labs): tracking eight keypoints on the mouse eye with DeepLabCut, and building the labeling, training and evaluation workflow around it, for alignment with brain recordings, with weekly meetings and a public repository from day one.</span>
             </li>
             <li class="news-item">
                 <span class="nd">Jul 2026</span>
-                <span>Presented the <strong>SNOLAB R4 phonon pulse templates</strong> for all 13 detectors to the <strong>SuperCDMS Analysis Working Group</strong> on July 29, 2026.</span>
+                <span>Presented the <strong>SNOLAB phonon pulse templates</strong> for all 13 detectors to the <strong>SuperCDMS Analysis Working Group</strong> on July 29, 2026.</span>
             </li>
             <li class="news-item">
                 <span class="nd">Jul 2026</span>
@@ -822,7 +709,7 @@
             </li>
             <li class="news-item">
                 <span class="nd">Jul 2026</span>
-                <span>Completed the final SNOLAB R4 phonon pulse template production for <strong>all 13 detectors</strong>: free-pretrigger 2-exponential fits, PCA-based N×M templates, delivered in the official PulseTemplates ROOT format.</span>
+                <span>Completed the final SNOLAB phonon pulse template production for <strong>all 13 detectors</strong>: free-pretrigger 2-exponential fits, PCA-based N×M templates, delivered in the collaboration's template format.</span>
             </li>
             <li class="news-item">
                 <span class="nd">Jul 2026</span>
@@ -830,7 +717,7 @@
             </li>
             <li class="news-item">
                 <span class="nd">Jul 2026</span>
-                <span>Presented <strong>cdms_spotlight</strong> to the international collaboration at the <strong>SuperCDMS Software Meeting</strong> on July 14, 2026, a self-learning natural-language query system for the SNOLAB DQM database, now running <strong>24/7 in the official SuperCDMS Slack workspace</strong> and pip-installable from GitHub.</span>
+                <span>Presented <strong>cdms_spotlight</strong> to the international collaboration at the <strong>SuperCDMS Software Meeting</strong> on July 14, 2026, a natural-language search tool for the data-quality monitoring database, now running in the collaboration's Slack workspace.</span>
             </li>
             <li class="news-item">
                 <span class="nd">Jun 2026</span>
@@ -850,7 +737,7 @@
             </li>
             <li class="news-item">
                 <span class="nd">Jun 2026</span>
-                <span>Generated SNOLAB R4 phonon pulse templates (1×1 and N×M) for 8 SuperCDMS Ge detectors; delivered ROOT files to analysis team ahead of the June 18 reprocessing deadline.</span>
+                <span>Generated SNOLAB phonon pulse templates (1×1 and N×M) for 8 SuperCDMS Ge detectors; delivered ROOT files to analysis team ahead of the June 18 reprocessing deadline.</span>
             </li>
             <li class="news-item">
                 <span class="nd">Jun 2026</span>
@@ -866,7 +753,7 @@
             </li>
             <li class="news-item">
                 <span class="nd">May 2026</span>
-                <span>Participated in the physical installation of a ~$500K <strong>BlueFors XLD dilution refrigerator</strong> at UMN Physics under guidance of BlueFors field engineer David; contributed to 4K stage thermal anomaly investigation.</span>
+                <span>Took part in the installation of the lab's <strong>Bluefors dilution refrigerator</strong> at UMN Physics, from assembly to the first cooldown.</span>
             </li>
             <li class="news-item">
                 <span class="nd">Spring 2026</span>
@@ -890,7 +777,7 @@
             </li>
             <li class="news-item">
                 <span class="nd">May 2025</span>
-                <span>Novel billiards rest project received <strong>national-level project approval</strong> and government seed funding; Chinese Utility Patent application (No. 202520618681.1) submitted to CNIPA, currently under review.</span>
+                <span>Novel billiards rest project received <strong>national-level project approval</strong> and government seed funding; a utility-model patent application was filed in 2025.</span>
             </li>
             <li class="news-item">
                 <span class="nd">May 2025</span>
